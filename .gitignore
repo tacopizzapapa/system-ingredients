@@ -1,0 +1,38 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment / OS
+.DS_Store
+.env
+.env.local
+.env.*.local
+
+# Output
+*.log
+*.tmp
+*.cache
+
+# Build and documentation artifacts
+/dist
+/build
+/docs/*.md
+*.md.html
+
+# Generated Markdown output
+catalog.md
+
+# JSON or backups that should not be versioned
+*.json.backup
+*.json.tmp
+
+# IDEs / Editors
+.vscode/
+.idea/
+*.swp
+
+# Vibes
+CLAUDE.md
+.claude/

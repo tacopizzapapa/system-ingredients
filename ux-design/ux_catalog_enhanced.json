@@ -1,0 +1,1371 @@
+{
+  "version": "2025-10-23",
+  "about": "Enhanced UX Design System Component Catalogue for agentic page generation. Adds purpose tags, inputs, constraints, composition hints, and templates.",
+  "designTokens": {
+    "breakpoints": [
+      "sm",
+      "md",
+      "lg",
+      "xl"
+    ],
+    "containerMaxWidthsPx": {
+      "sm": 640,
+      "md": 768,
+      "lg": 1024,
+      "xl": 1280
+    },
+    "spacingScale": [
+      "space-2",
+      "space-4",
+      "space-6",
+      "space-8",
+      "space-12",
+      "space-16",
+      "space-24"
+    ],
+    "radiusScale": [
+      "r-0",
+      "r-2",
+      "r-4",
+      "r-8",
+      "r-12",
+      "r-16",
+      "r-24"
+    ],
+    "typography": {
+      "scale": [
+        "xs",
+        "sm",
+        "base",
+        "lg",
+        "xl",
+        "2xl",
+        "3xl",
+        "4xl"
+      ],
+      "lineLengthCh": {
+        "article": 68,
+        "default": 80
+      }
+    },
+    "colorRoles": [
+      "background",
+      "surface",
+      "primary",
+      "secondary",
+      "accent",
+      "info",
+      "success",
+      "warning",
+      "danger"
+    ],
+    "motion": [
+      "none",
+      "hover",
+      "animated"
+    ]
+  },
+  "enums": {
+    "type": [
+      "container",
+      "composite",
+      "atomic",
+      "interactive",
+      "utility",
+      "navigation",
+      "layout"
+    ],
+    "purpose": [
+      "navigation",
+      "wayfinding",
+      "organization",
+      "information",
+      "education",
+      "conversion",
+      "exploration",
+      "trust",
+      "feedback",
+      "status",
+      "input",
+      "data_display",
+      "media",
+      "announcement"
+    ],
+    "visualWeight": [
+      "light",
+      "medium",
+      "heavy"
+    ]
+  },
+  "components": {
+    "Container": {
+      "type": "layout",
+      "category": "layout_and_structure",
+      "purpose": [
+        "organization"
+      ],
+      "attentionPriority": 1,
+      "visualWeight": "light",
+      "inputs": [],
+      "contentBindings": {},
+      "constraints": {
+        "topLevelOnly": true,
+        "maxPerPage": null,
+        "canContain": [
+          "*"
+        ],
+        "cannotBeNestedIn": []
+      },
+      "composition": {
+        "commonNext": [
+          "Grid System",
+          "Section"
+        ],
+        "positioning": {
+          "recommended": "wraps entire page root"
+        }
+      }
+    },
+    "Grid System": {
+      "type": "layout",
+      "category": "layout_and_structure",
+      "purpose": [
+        "organization"
+      ],
+      "attentionPriority": 1,
+      "visualWeight": "light",
+      "inputs": [
+        {
+          "name": "columns",
+          "type": "integer",
+          "default": 12
+        },
+        {
+          "name": "gap",
+          "type": "token.spacing",
+          "optional": true
+        }
+      ],
+      "constraints": {
+        "topLevelOnly": false,
+        "canContain": [
+          "*"
+        ],
+        "cannotBeNestedIn": [
+          "Container"
+        ],
+        "notes": "Nested grids allowed but discourage deep nesting."
+      },
+      "composition": {
+        "commonNext": [
+          "Section",
+          "Content Card",
+          "Data Table"
+        ]
+      }
+    },
+    "Section": {
+      "type": "layout",
+      "category": "layout_and_structure",
+      "purpose": [
+        "organization",
+        "information",
+        "conversion"
+      ],
+      "attentionPriority": 2,
+      "visualWeight": "medium",
+      "inputs": [
+        {
+          "name": "semanticTag",
+          "type": "enum",
+          "values": [
+            "header",
+            "main",
+            "section",
+            "footer"
+          ]
+        },
+        {
+          "name": "verticalPadding",
+          "type": "token.spacing",
+          "default": "space-12"
+        },
+        {
+          "name": "background",
+          "type": "enum",
+          "values": [
+            "default",
+            "alt",
+            "brand",
+            "image"
+          ],
+          "optional": true
+        }
+      ],
+      "constraints": {
+        "topLevelOnly": false,
+        "canContain": [
+          "*"
+        ],
+        "cannotBeNestedIn": [
+          "Section"
+        ]
+      },
+      "composition": {
+        "commonNext": [
+          "Content Card",
+          "CTA Block",
+          "Article Content",
+          "Stats Display"
+        ]
+      }
+    },
+    "Spacer": {
+      "type": "utility",
+      "category": "layout_and_structure",
+      "purpose": [
+        "organization"
+      ],
+      "attentionPriority": 1,
+      "visualWeight": "light",
+      "inputs": [
+        {
+          "name": "size",
+          "type": "token.spacing"
+        }
+      ],
+      "constraints": {
+        "canContain": [],
+        "cannotBeNestedIn": [],
+        "topLevelOnly": false
+      },
+      "composition": {
+        "notes": "Use sparingly; most components have built-in spacing."
+      }
+    },
+    "Primary Navigation": {
+      "type": "navigation",
+      "category": "navigation",
+      "purpose": [
+        "navigation",
+        "wayfinding"
+      ],
+      "attentionPriority": 4,
+      "visualWeight": "medium",
+      "inputs": [
+        {
+          "name": "items",
+          "type": "collection<navItem>",
+          "required": true
+        },
+        {
+          "name": "current",
+          "type": "url",
+          "optional": true
+        },
+        {
+          "name": "hasDropdowns",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "contentBindings": {
+        "items": [
+          {
+            "label": "string",
+            "href": "url"
+          }
+        ]
+      },
+      "constraints": {
+        "topLevelOnly": true,
+        "maxPerPage": 1,
+        "cannotBeNestedIn": [
+          "Breadcrumb Navigation",
+          "Sidebar Navigation"
+        ]
+      },
+      "composition": {
+        "positioning": {
+          "recommended": "Header"
+        }
+      }
+    },
+    "Breadcrumb Navigation": {
+      "type": "navigation",
+      "category": "navigation",
+      "purpose": [
+        "wayfinding"
+      ],
+      "attentionPriority": 1,
+      "visualWeight": "light",
+      "inputs": [
+        {
+          "name": "trail",
+          "type": "ordered_collection<link>",
+          "required": true
+        }
+      ],
+      "constraints": {
+        "shouldUseWhen": "depth >= 3",
+        "cannotBeNestedIn": [
+          "Primary Navigation",
+          "Sidebar Navigation"
+        ],
+        "maxPerPage": 1
+      },
+      "composition": {
+        "positioning": {
+          "recommended": "above page title"
+        }
+      }
+    },
+    "Pagination": {
+      "type": "navigation",
+      "category": "navigation",
+      "purpose": [
+        "navigation"
+      ],
+      "attentionPriority": 2,
+      "visualWeight": "light",
+      "inputs": [
+        {
+          "name": "totalPages",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "currentPage",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "constraints": {
+        "shouldUseWhen": "items_count >= 20 OR table_rows >= 50",
+        "cannotBeNestedIn": [
+          "Cards",
+          "Modals"
+        ]
+      }
+    },
+    "Tab Navigation": {
+      "type": "navigation",
+      "category": "navigation",
+      "purpose": [
+        "organization",
+        "exploration"
+      ],
+      "attentionPriority": 3,
+      "visualWeight": "medium",
+      "inputs": [
+        {
+          "name": "tabs",
+          "type": "collection<tab>",
+          "required": true
+        }
+      ],
+      "constraints": {
+        "range": {
+          "minTabs": 2,
+          "maxTabs": 8
+        },
+        "cannotBeNestedIn": [
+          "Tab Navigation"
+        ]
+      },
+      "composition": {
+        "commonNext": [
+          "Article Content",
+          "Data Table",
+          "Content Card"
+        ]
+      }
+    },
+    "Sidebar Navigation": {
+      "type": "navigation",
+      "category": "navigation",
+      "purpose": [
+        "navigation",
+        "wayfinding"
+      ],
+      "attentionPriority": 2,
+      "visualWeight": "light",
+      "inputs": [
+        {
+          "name": "items",
+          "type": "tree<navItem>",
+          "required": true
+        }
+      ],
+      "constraints": {
+        "nestingLevels": {
+          "max": 3
+        },
+        "collapseOnMobile": true,
+        "cannotBeNestedIn": [
+          "Primary Navigation"
+        ]
+      }
+    },
+    "Hero Banner": {
+      "type": "composite",
+      "category": "content_display",
+      "purpose": [
+        "information",
+        "conversion"
+      ],
+      "attentionPriority": 5,
+      "visualWeight": "heavy",
+      "inputs": [
+        {
+          "name": "headline",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "subheading",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "background",
+          "type": "image_or_video",
+          "optional": true
+        },
+        {
+          "name": "cta",
+          "type": "object",
+          "shape": {
+            "label": "string",
+            "href": "url"
+          },
+          "optional": true
+        },
+        {
+          "name": "height",
+          "type": "enum",
+          "values": [
+            "short",
+            "medium",
+            "tall"
+          ],
+          "default": "medium"
+        }
+      ],
+      "constraints": {
+        "maxPerPage": 1,
+        "mustBeFirstMajorElement": true,
+        "cannotBeNestedIn": [
+          "Card",
+          "Hero Banner"
+        ]
+      },
+      "composition": {
+        "commonNext": [
+          "CTA Block",
+          "Content Card",
+          "Testimonials"
+        ]
+      }
+    },
+    "Content Card": {
+      "type": "composite",
+      "category": "content_display",
+      "purpose": [
+        "information",
+        "exploration",
+        "conversion"
+      ],
+      "attentionPriority": 2,
+      "visualWeight": "medium",
+      "inputs": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "image",
+          "type": "image",
+          "optional": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "meta",
+          "type": "object",
+          "optional": true
+        },
+        {
+          "name": "cta",
+          "type": "object",
+          "optional": true
+        }
+      ],
+      "constraints": {
+        "consistency": "use uniform aspect ratios in a set",
+        "cannotBeNestedIn": [
+          "Content Card"
+        ]
+      },
+      "composition": {
+        "commonNext": [
+          "Pagination",
+          "CTA Block"
+        ]
+      }
+    },
+    "Article Content": {
+      "type": "composite",
+      "category": "content_display",
+      "purpose": [
+        "education",
+        "information"
+      ],
+      "attentionPriority": 2,
+      "visualWeight": "light",
+      "inputs": [
+        {
+          "name": "body",
+          "type": "rich_text",
+          "required": true
+        }
+      ],
+      "constraints": {
+        "lineLengthCh": 70,
+        "cannotBeNestedIn": [
+          "Cards",
+          "Sidebars"
+        ]
+      }
+    },
+    "Accordion": {
+      "type": "interactive",
+      "category": "content_display",
+      "purpose": [
+        "organization",
+        "exploration"
+      ],
+      "attentionPriority": 2,
+      "visualWeight": "light",
+      "inputs": [
+        {
+          "name": "items",
+          "type": "collection<accordionItem>",
+          "required": true
+        }
+      ],
+      "constraints": {
+        "minItems": 3,
+        "cannotBeNestedIn": [
+          "Accordion"
+        ]
+      },
+      "composition": {
+        "useCases": [
+          "FAQ",
+          "tech specs"
+        ]
+      }
+    },
+    "Data Table": {
+      "type": "composite",
+      "category": "content_display",
+      "purpose": [
+        "data_display",
+        "information"
+      ],
+      "attentionPriority": 3,
+      "visualWeight": "medium",
+      "inputs": [
+        {
+          "name": "columns",
+          "type": "collection<column>",
+          "required": true
+        },
+        {
+          "name": "rows",
+          "type": "collection<object>",
+          "required": true
+        },
+        {
+          "name": "sortable",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "constraints": {
+        "responsiveStrategy": "stacked cards on mobile if wide",
+        "paginateOverRows": 50,
+        "cannotBeNestedIn": [
+          "Small Cards",
+          "Modals (complex tables)"
+        ]
+      }
+    },
+    "Modal/Dialog": {
+      "type": "composite",
+      "category": "content_display",
+      "purpose": [
+        "feedback",
+        "input",
+        "information"
+      ],
+      "attentionPriority": 4,
+      "visualWeight": "heavy",
+      "inputs": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "content",
+          "type": "rich",
+          "required": true
+        }
+      ],
+      "constraints": {
+        "trapFocus": true,
+        "escToClose": true,
+        "cannotBeNestedIn": [
+          "Modal/Dialog"
+        ]
+      }
+    },
+    "Stats Display": {
+      "type": "composite",
+      "category": "content_display",
+      "purpose": [
+        "information",
+        "trust"
+      ],
+      "attentionPriority": 3,
+      "visualWeight": "medium",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number_or_string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "trend",
+          "type": "enum",
+          "values": [
+            "up",
+            "down",
+            "flat"
+          ],
+          "optional": true
+        }
+      ],
+      "constraints": {
+        "suggestedSetSize": [
+          3,
+          4
+        ],
+        "cannotBeNestedIn": [
+          "Small Cards"
+        ]
+      }
+    },
+    "Promo Banner": {
+      "type": "composite",
+      "category": "promotional",
+      "purpose": [
+        "announcement",
+        "conversion"
+      ],
+      "attentionPriority": 3,
+      "visualWeight": "medium",
+      "inputs": [
+        {
+          "name": "message",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "cta",
+          "type": "link",
+          "optional": true
+        }
+      ],
+      "constraints": {
+        "dismissible": true,
+        "cannotBeNestedIn": []
+      },
+      "composition": {
+        "positioning": {
+          "recommended": "top of page or sticky bottom"
+        }
+      }
+    },
+    "Carousel": {
+      "type": "interactive",
+      "category": "promotional",
+      "purpose": [
+        "exploration",
+        "information"
+      ],
+      "attentionPriority": 2,
+      "visualWeight": "medium",
+      "inputs": [
+        {
+          "name": "slides",
+          "type": "collection<slide>",
+          "required": true
+        }
+      ],
+      "constraints": {
+        "accessibility": [
+          "keyboard navigable",
+          "pause on hover",
+          "dots and arrows"
+        ],
+        "minSlides": 3,
+        "maxSlides": 7,
+        "cannotBeNestedIn": [
+          "Cards",
+          "Modals"
+        ]
+      }
+    },
+    "Call-to-Action (CTA) Block": {
+      "type": "composite",
+      "category": "promotional",
+      "purpose": [
+        "conversion"
+      ],
+      "attentionPriority": 4,
+      "visualWeight": "heavy",
+      "inputs": [
+        {
+          "name": "heading",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "supporting",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "cta",
+          "type": "link",
+          "required": true
+        }
+      ],
+      "constraints": {
+        "maxPerPage": 2,
+        "cannotBeNestedIn": [
+          "Cards",
+          "Sidebars"
+        ]
+      }
+    },
+    "Testimonial": {
+      "type": "composite",
+      "category": "promotional",
+      "purpose": [
+        "trust",
+        "conversion"
+      ],
+      "attentionPriority": 2,
+      "visualWeight": "light",
+      "inputs": [
+        {
+          "name": "quote",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "author",
+          "type": "object",
+          "shape": {
+            "name": "string",
+            "title": "string",
+            "company": "string",
+            "photo": "image"
+          },
+          "optional": true
+        },
+        {
+          "name": "rating",
+          "type": "number",
+          "optional": true
+        }
+      ],
+      "constraints": {
+        "schemaMarkupRecommended": true,
+        "cannotBeNestedIn": [
+          "Testimonial"
+        ]
+      }
+    },
+    "Form Group": {
+      "type": "composite",
+      "category": "forms",
+      "purpose": [
+        "input",
+        "conversion"
+      ],
+      "attentionPriority": 3,
+      "visualWeight": "medium",
+      "inputs": [
+        {
+          "name": "fields",
+          "type": "collection<formField>",
+          "required": true
+        }
+      ],
+      "constraints": {
+        "includeValidation": true,
+        "cannotBeNestedIn": [
+          "Form Group"
+        ]
+      }
+    },
+    "Input Field": {
+      "type": "atomic",
+      "category": "forms",
+      "purpose": [
+        "input"
+      ],
+      "attentionPriority": 2,
+      "visualWeight": "light",
+      "inputs": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "type",
+          "type": "enum",
+          "values": [
+            "text",
+            "email",
+            "password",
+            "number",
+            "search"
+          ]
+        }
+      ],
+      "constraints": {
+        "showValidationStates": true
+      }
+    },
+    "Select Dropdown": {
+      "type": "atomic",
+      "category": "forms",
+      "purpose": [
+        "input"
+      ],
+      "attentionPriority": 2,
+      "visualWeight": "light",
+      "inputs": [
+        {
+          "name": "options",
+          "type": "collection<option>",
+          "required": true
+        },
+        {
+          "name": "searchable",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "constraints": {
+        "useWhen": "5\u201315 options",
+        "alternatives": {
+          "<5": "Radio Group",
+          ">15": "Searchable Dropdown"
+        }
+      }
+    },
+    "Checkbox/Radio Group": {
+      "type": "atomic",
+      "category": "forms",
+      "purpose": [
+        "input"
+      ],
+      "attentionPriority": 2,
+      "visualWeight": "light",
+      "inputs": [
+        {
+          "name": "options",
+          "type": "collection<option>",
+          "required": true
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    },
+    "Search Bar": {
+      "type": "composite",
+      "category": "forms",
+      "purpose": [
+        "input",
+        "exploration"
+      ],
+      "attentionPriority": 3,
+      "visualWeight": "medium",
+      "inputs": [
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "filters",
+          "type": "collection<filter>",
+          "optional": true
+        },
+        {
+          "name": "autocomplete",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "constraints": {
+        "showLoadingState": true,
+        "displayResultsCount": true,
+        "cannotBeNestedIn": [
+          "Cards"
+        ]
+      }
+    },
+    "Alert/Notification": {
+      "type": "composite",
+      "category": "feedback",
+      "purpose": [
+        "feedback",
+        "status"
+      ],
+      "attentionPriority": 3,
+      "visualWeight": "medium",
+      "inputs": [
+        {
+          "name": "message",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "severity",
+          "type": "enum",
+          "values": [
+            "error",
+            "warning",
+            "success",
+            "info"
+          ],
+          "required": true
+        }
+      ],
+      "constraints": {
+        "autoDismissSeconds": 6,
+        "cannotBeNestedIn": [
+          "Cards"
+        ]
+      }
+    },
+    "Loading Indicator": {
+      "type": "atomic",
+      "category": "feedback",
+      "purpose": [
+        "status"
+      ],
+      "attentionPriority": 1,
+      "visualWeight": "light",
+      "inputs": [
+        {
+          "name": "kind",
+          "type": "enum",
+          "values": [
+            "spinner",
+            "progress",
+            "skeleton"
+          ],
+          "required": true
+        }
+      ],
+      "constraints": {
+        "avoidBlockingWholeUI": true,
+        "cannotBeNestedIn": [
+          "Small Buttons"
+        ]
+      }
+    },
+    "Empty State": {
+      "type": "composite",
+      "category": "feedback",
+      "purpose": [
+        "information",
+        "guidance"
+      ],
+      "attentionPriority": 2,
+      "visualWeight": "light",
+      "inputs": [
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "action",
+          "type": "link",
+          "optional": true
+        }
+      ]
+    },
+    "Tooltip": {
+      "type": "atomic",
+      "category": "feedback",
+      "purpose": [
+        "information"
+      ],
+      "attentionPriority": 1,
+      "visualWeight": "light",
+      "inputs": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "constraints": {
+        "brief": true,
+        "cannotBeNestedIn": [
+          "Tooltip"
+        ],
+        "avoidCriticalInfo": true
+      }
+    },
+    "Image": {
+      "type": "atomic",
+      "category": "media",
+      "purpose": [
+        "information",
+        "emotion"
+      ],
+      "attentionPriority": 2,
+      "visualWeight": "light",
+      "inputs": [
+        {
+          "name": "src",
+          "type": "image",
+          "required": true
+        },
+        {
+          "name": "alt",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "caption",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "constraints": {
+        "enforceAspectRatios": true
+      }
+    },
+    "Video Player": {
+      "type": "composite",
+      "category": "media",
+      "purpose": [
+        "information",
+        "education",
+        "emotion"
+      ],
+      "attentionPriority": 3,
+      "visualWeight": "medium",
+      "inputs": [
+        {
+          "name": "source",
+          "type": "video",
+          "required": true
+        },
+        {
+          "name": "captions",
+          "type": "file",
+          "optional": true
+        }
+      ],
+      "constraints": {
+        "responsive": true,
+        "maintainAspectRatio": true,
+        "cannotBeNestedIn": [
+          "Small Cards"
+        ]
+      }
+    },
+    "Icon": {
+      "type": "atomic",
+      "category": "media",
+      "purpose": [
+        "information",
+        "affordance"
+      ],
+      "attentionPriority": 1,
+      "visualWeight": "light",
+      "inputs": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    "Button": {
+      "type": "atomic",
+      "category": "utility",
+      "purpose": [
+        "conversion",
+        "input"
+      ],
+      "attentionPriority": 3,
+      "visualWeight": "medium",
+      "inputs": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "variant",
+          "type": "enum",
+          "values": [
+            "primary",
+            "secondary",
+            "tertiary",
+            "destructive"
+          ],
+          "default": "primary"
+        }
+      ],
+      "constraints": {
+        "onePrimaryPerSection": true,
+        "states": [
+          "default",
+          "hover",
+          "active",
+          "disabled",
+          "loading"
+        ]
+      }
+    },
+    "Link": {
+      "type": "atomic",
+      "category": "utility",
+      "purpose": [
+        "navigation"
+      ],
+      "attentionPriority": 1,
+      "visualWeight": "light",
+      "inputs": [
+        {
+          "name": "href",
+          "type": "url",
+          "required": true
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "external",
+          "type": "boolean",
+          "optional": true
+        }
+      ]
+    },
+    "Badge/Label": {
+      "type": "atomic",
+      "category": "utility",
+      "purpose": [
+        "information",
+        "status"
+      ],
+      "attentionPriority": 1,
+      "visualWeight": "light",
+      "inputs": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "kind",
+          "type": "enum",
+          "values": [
+            "neutral",
+            "info",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "default": "neutral"
+        }
+      ]
+    },
+    "Divider": {
+      "type": "atomic",
+      "category": "utility",
+      "purpose": [
+        "organization"
+      ],
+      "attentionPriority": 1,
+      "visualWeight": "light",
+      "inputs": []
+    }
+  },
+  "assemblyTemplates": {
+    "LandingPage": {
+      "journeyStage": "awareness_or_conversion",
+      "tone": [
+        "professional",
+        "trustworthy"
+      ],
+      "structure": [
+        "Container > Primary Navigation",
+        "Container > Section(Hero Banner)",
+        "Container > Section(Content Card Grid)",
+        "Container > Section(Stats Display | Testimonials)",
+        "Container > Section(Call-to-Action (CTA) Block)",
+        "Container > Footer"
+      ],
+      "required": [
+        "Primary Navigation",
+        "Hero Banner",
+        "CTA Block"
+      ],
+      "optional": [
+        "Testimonials",
+        "Stats Display",
+        "Promo Banner"
+      ],
+      "substitutions": {
+        "Content Card Grid": [
+          "Carousel"
+        ]
+      }
+    },
+    "ArticlePage": {
+      "journeyStage": "education",
+      "tone": [
+        "informational",
+        "credible"
+      ],
+      "structure": [
+        "Container > Breadcrumb Navigation",
+        "Container > Section(Article Content)",
+        "Container > Section(Accordion for FAQs)",
+        "Container > Section(CTA Block)"
+      ],
+      "required": [
+        "Article Content"
+      ],
+      "optional": [
+        "Breadcrumb Navigation",
+        "Accordion",
+        "CTA Block"
+      ],
+      "notes": "Constrain line length and emphasize typographic hierarchy."
+    },
+    "DashboardPage": {
+      "journeyStage": "retention",
+      "tone": [
+        "efficient",
+        "data-centric"
+      ],
+      "structure": [
+        "Container > Primary Navigation",
+        "Container > Grid System(Stats Display x4)",
+        "Container > Section(Data Table)",
+        "Container > Modal/Dialog (contextual)"
+      ],
+      "required": [
+        "Stats Display",
+        "Data Table"
+      ],
+      "optional": [
+        "Tab Navigation",
+        "Sidebar Navigation"
+      ]
+    }
+  },
+  "compositionRules": {
+    "sequencing": [
+      {
+        "if": "Hero Banner",
+        "then_recommend": [
+          "CTA Block",
+          "Content Card",
+          "Testimonials"
+        ]
+      },
+      {
+        "if": "Data Table",
+        "then_recommend": [
+          "Pagination"
+        ]
+      },
+      {
+        "if": "Primary Navigation",
+        "then_recommend": [
+          "Breadcrumb Navigation (if depth>=3)"
+        ]
+      }
+    ],
+    "exclusivity": [
+      {
+        "component": "Hero Banner",
+        "rule": "maxPerPage=1"
+      },
+      {
+        "component": "CTA Block",
+        "rule": "maxPerPage<=2"
+      }
+    ],
+    "fallbacks": [
+      {
+        "component": "Content Card",
+        "ifMissing": [
+          "image"
+        ],
+        "then": "render text-only variant"
+      },
+      {
+        "component": "Hero Banner",
+        "ifMissing": [
+          "background"
+        ],
+        "then": "use solid brand surface"
+      }
+    ]
+  }
+}

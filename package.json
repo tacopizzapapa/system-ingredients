@@ -1,0 +1,20 @@
+{
+  "name": "system-ingredients",
+  "version": "0.1.0",
+  "description": "Ingredient files for various types of systems. Suitable as context for language models being asked to model solutions in such systems.",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "convert-uxdesign": "node ./ux-design/json-to-md.js --in ./ux-design/ux_catalog_enhanced.json --out ./ux-design/UX_DESIGN_INGREDIENTS.md"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tacopizzapapa/system-ingredients.git"
+  },
+  "author": "TacoPizzaPapa",
+  "license": "CC0-1.0",
+  "bugs": {
+    "url": "https://github.com/tacopizzapapa/system-ingredients/issues"
+  },
+  "homepage": "https://github.com/tacopizzapapa/system-ingredients#readme"
+}
